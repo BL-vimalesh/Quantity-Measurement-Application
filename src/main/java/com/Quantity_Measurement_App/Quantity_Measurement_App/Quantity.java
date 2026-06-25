@@ -1,5 +1,7 @@
 package com.Quantity_Measurement_App.Quantity_Measurement_App;
 
+package quantitymeasurement;
+
 import java.util.Objects;
 
 /**
@@ -52,6 +54,8 @@ public class Quantity<U extends IMeasurable> {
      * Execution logic for performOperation.
      */
     private double performOperation(Quantity<U> other, ArithmeticOperation operation) {
+        this.unit.validateOperationSupport(operation.name().toLowerCase());
+
         if (operation == ArithmeticOperation.DIVIDE && other.value == 0.0) {
             throw new IllegalArgumentException("Cannot divide by zero quantity.");
         }

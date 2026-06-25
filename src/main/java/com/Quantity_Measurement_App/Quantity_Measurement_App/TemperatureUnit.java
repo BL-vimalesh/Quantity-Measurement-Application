@@ -1,4 +1,5 @@
 package com.Quantity_Measurement_App.Quantity_Measurement_App;
+
 import java.util.function.Function;
 
 /**
@@ -65,5 +66,26 @@ public enum TemperatureUnit implements IMeasurable {
         if (!supportsArithmetic.isSupported()) {
             throw new UnsupportedOperationException("Temperature measurement does not support " + operation);
         }
+    }
+
+    /**
+     * Execution logic for getMeasurementType.
+     */
+    @Override
+    public String getMeasurementType() {
+        return "Temperature";
+    }
+
+    /**
+     * Execution logic for getUnitInstance.
+     */
+    @Override
+    public IMeasurable getUnitInstance(String unitName) {
+        for (TemperatureUnit unit : TemperatureUnit.values()) {
+            if (unit.name().equalsIgnoreCase(unitName) || unit.getUnitName().equalsIgnoreCase(unitName)) {
+                return unit;
+            }
+        }
+        return null;
     }
 }
