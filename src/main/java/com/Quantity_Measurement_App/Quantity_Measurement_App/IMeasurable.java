@@ -5,6 +5,12 @@ package com.Quantity_Measurement_App.Quantity_Measurement_App;
 public interface IMeasurable {
     double getConversionFactor();
     double convertToBaseUnit(double value);
-    double convertFromBaseUnit(double baseValue);
+    default double convertFromBaseUnit(double baseValue) {
+        return baseValue / getConversionFactor();
+    }
     String getUnitName();
+
+    default void validateOperationSupport(String operation) {
+        // By default, units support all operations.
+    }
 }
