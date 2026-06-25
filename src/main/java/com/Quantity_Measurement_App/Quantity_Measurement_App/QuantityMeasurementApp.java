@@ -1,29 +1,29 @@
 package com.Quantity_Measurement_App.Quantity_Measurement_App;
 import java.util.Objects;
 
+/**
+ * Represents QuantityMeasurementApp.
+ */
 public class QuantityMeasurementApp {
 
     /**
-     * Inner class representing a measurement in Feet.
+     * Represents Feet.
      */
     public static class Feet {
         /**
-         * The numeric value of feet.
+         * Property value.
          */
         private final double value;
 
         /**
-         * Constructor to initialize Feet with a given value.
-         * @param value The value in feet.
+         * Execution logic for Feet.
          */
         public Feet(double value) {
             this.value = value;
         }
 
         /**
-         * Compares this Feet object with another for equality based on their values.
-         * @param obj The object to compare with.
-         * @return true if both objects are of type Feet and have the same value.
+         * Execution logic for equals.
          */
         @Override
         public boolean equals(Object obj) {
@@ -34,8 +34,7 @@ public class QuantityMeasurementApp {
         }
 
         /**
-         * Generates a hash code for this Feet object.
-         * @return The hash code.
+         * Execution logic for hashCode.
          */
         @Override
         public int hashCode() {
@@ -44,15 +43,59 @@ public class QuantityMeasurementApp {
     }
 
     /**
-     * The main method to demonstrate the equality check of Feet objects.
-     * @param args Command line arguments.
+     * Represents Inches.
+     */
+    public static class Inches {
+        /**
+         * Property value.
+         */
+        private final double value;
+
+        /**
+         * Execution logic for Inches.
+         */
+        public Inches(double value) {
+            this.value = value;
+        }
+
+        /**
+         * Execution logic for equals.
+         */
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            Inches inches = (Inches) obj;
+            return Double.compare(inches.value, value) == 0;
+        }
+
+        /**
+         * Execution logic for hashCode.
+         */
+        @Override
+        public int hashCode() {
+            return Objects.hash(value);
+        }
+    }
+
+    /**
+     * Execution logic for main.
      */
     public static void main(String[] args) {
         System.out.println("Welcome to Quantity Measurement App!");
 
-        // Example usage for UC1
-        Feet feet1 = new Feet(0.0);
-        Feet feet2 = new Feet(0.0);
-        System.out.println("0 Feet equals 0 Feet: " + feet1.equals(feet2));
+        System.out.println("--- Feet Equality ---");
+        Feet feet1 = new Feet(1.0);
+        Feet feet2 = new Feet(1.0);
+        System.out.println("1.0 ft equals 1.0 ft: " + feet1.equals(feet2));
+        Feet feet3 = new Feet(2.0);
+        System.out.println("1.0 ft equals 2.0 ft: " + feet1.equals(feet3));
+
+        System.out.println("--- Inches Equality ---");
+        Inches inches1 = new Inches(1.0);
+        Inches inches2 = new Inches(1.0);
+        System.out.println("1.0 inch equals 1.0 inch: " + inches1.equals(inches2));
+        Inches inches3 = new Inches(2.0);
+        System.out.println("1.0 inch equals 2.0 inch: " + inches1.equals(inches3));
     }
 }
