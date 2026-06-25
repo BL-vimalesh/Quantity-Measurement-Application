@@ -2,7 +2,7 @@ package com.Quantity_Measurement_App.Quantity_Measurement_App;
 /**
  * Represents WeightUnit.
  */
-public enum WeightUnit implements Unit {
+public enum WeightUnit implements IMeasurable {
     KILOGRAM(1.0),
     GRAM(0.001),
     POUND(0.453592);
@@ -14,6 +14,14 @@ public enum WeightUnit implements Unit {
 
     WeightUnit(double baseUnitConversionFactor) {
         this.baseUnitConversionFactor = baseUnitConversionFactor;
+    }
+
+    /**
+     * Execution logic for getConversionFactor.
+     */
+    @Override
+    public double getConversionFactor() {
+        return this.baseUnitConversionFactor;
     }
 
     /**
@@ -30,5 +38,13 @@ public enum WeightUnit implements Unit {
     @Override
     public double convertFromBaseUnit(double baseValue) {
         return baseValue / this.baseUnitConversionFactor;
+    }
+
+    /**
+     * Execution logic for getUnitName.
+     */
+    @Override
+    public String getUnitName() {
+        return this.name().toLowerCase();
     }
 }

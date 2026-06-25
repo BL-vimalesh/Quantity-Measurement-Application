@@ -1,9 +1,8 @@
 package com.Quantity_Measurement_App.Quantity_Measurement_App;
-
 /**
  * Represents LengthUnit.
  */
-public enum LengthUnit {
+public enum LengthUnit implements IMeasurable {
     FEET(12.0),
     INCHES(1.0),
     YARD(36.0),
@@ -19,8 +18,17 @@ public enum LengthUnit {
     }
 
     /**
+     * Execution logic for getConversionFactor.
+     */
+    @Override
+    public double getConversionFactor() {
+        return this.baseUnitConversionFactor;
+    }
+
+    /**
      * Execution logic for convertToBaseUnit.
      */
+    @Override
     public double convertToBaseUnit(double value) {
         return value * this.baseUnitConversionFactor;
     }
@@ -28,7 +36,16 @@ public enum LengthUnit {
     /**
      * Execution logic for convertFromBaseUnit.
      */
+    @Override
     public double convertFromBaseUnit(double baseValue) {
         return baseValue / this.baseUnitConversionFactor;
+    }
+
+    /**
+     * Execution logic for getUnitName.
+     */
+    @Override
+    public String getUnitName() {
+        return this.name().toLowerCase();
     }
 }
