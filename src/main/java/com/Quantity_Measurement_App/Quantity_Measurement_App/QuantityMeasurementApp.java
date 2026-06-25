@@ -72,6 +72,18 @@ public class QuantityMeasurementApp {
         }
 
         /**
+         * Execution logic for add.
+         */
+        public Quantity add(Quantity other) {
+            if (other == null) {
+                throw new IllegalArgumentException("Quantity to add cannot be null");
+            }
+            double otherConvertedValue = other.convertTo(this.unit);
+            double sumValue = this.value + otherConvertedValue;
+            return new Quantity(Math.round(sumValue * 1000.0) / 1000.0, this.unit);
+        }
+
+        /**
          * Execution logic for equals.
          */
         @Override
