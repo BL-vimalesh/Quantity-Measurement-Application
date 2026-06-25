@@ -1,4 +1,5 @@
-package com.Quantity_Measurement_App.Quantity_Measurement_App;
+package com.Quantity_Measurement_App.Quantity_Measurement_App.unit;
+
 /**
  * Represents WeightUnit.
  */

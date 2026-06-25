@@ -1,6 +1,8 @@
-package com.Quantity_Measurement_App.Quantity_Measurement_App;
+package com.Quantity_Measurement_App.Quantity_Measurement_App.util;
 
 package quantitymeasurement;
+
+import com.Quantity_Measurement_App.Quantity_Measurement_App.unit.IMeasurable;
 
 import java.util.Objects;
 

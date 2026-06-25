@@ -1,4 +1,4 @@
-package com.Quantity_Measurement_App.Quantity_Measurement_App;
+package com.Quantity_Measurement_App.Quantity_Measurement_App.util;
 import quantitymeasurement.controller.QuantityMeasurementController;
 import quantitymeasurement.entity.QuantityDTO;
 import quantitymeasurement.repository.IQuantityMeasurementRepository;

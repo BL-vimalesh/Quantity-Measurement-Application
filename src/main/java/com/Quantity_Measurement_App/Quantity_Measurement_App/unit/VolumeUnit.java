@@ -1,20 +1,19 @@
-package com.Quantity_Measurement_App.Quantity_Measurement_App;
+package com.Quantity_Measurement_App.Quantity_Measurement_App.unit;
 
 /**
- * Represents LengthUnit.
+ * Represents VolumeUnit.
  */
-public enum LengthUnit implements IMeasurable {
-    FEET(12.0),
-    INCHES(1.0),
-    YARD(36.0),
-    CM(1.0 / 2.54);
+public enum VolumeUnit implements IMeasurable {
+    LITRE(1.0),
+    MILLILITRE(0.001),
+    GALLON(3.78541);
 
     /**
      * Property baseUnitConversionFactor.
      */
     private final double baseUnitConversionFactor;
 
-    LengthUnit(double baseUnitConversionFactor) {
+    VolumeUnit(double baseUnitConversionFactor) {
         this.baseUnitConversionFactor = baseUnitConversionFactor;
     }
 
@@ -55,7 +54,7 @@ public enum LengthUnit implements IMeasurable {
      */
     @Override
     public String getMeasurementType() {
-        return "Length";
+        return "Volume";
     }
 
     /**
@@ -63,7 +62,7 @@ public enum LengthUnit implements IMeasurable {
      */
     @Override
     public IMeasurable getUnitInstance(String unitName) {
-        for (LengthUnit unit : LengthUnit.values()) {
+        for (VolumeUnit unit : VolumeUnit.values()) {
             if (unit.name().equalsIgnoreCase(unitName) || unit.getUnitName().equalsIgnoreCase(unitName)) {
                 return unit;
             }
